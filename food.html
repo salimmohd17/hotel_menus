@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zote Beach - Food Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1f5445;
+            padding: 40px;
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, sans-serif;
+        }
+        .poster {
+            max-width: 1000px;
+            width: 100%;
+            background: linear-gradient(135deg, #fff9ef 0%, #fff2e0 100%);
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
+            overflow: hidden;
+            position: relative;
+        }
+        /* Beach theme decorative elements */
+        .poster::before {
+            content: "🌊";
+            font-size: 180px;
+            position: absolute;
+            bottom: -30px;
+            left: -40px;
+            opacity: 0.08;
+            pointer-events: none;
+            transform: rotate(-15deg);
+        }
+        .poster::after {
+            content: "🐚";
+            font-size: 140px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            opacity: 0.08;
+            pointer-events: none;
+            transform: rotate(15deg);
+        }
+        .wave-border {
+            height: 12px;
+            background: repeating-linear-gradient(90deg, #ffd966, #ffb347, #ff9666, #ffb347, #ffd966);
+            background-size: 200% 100%;
+            animation: wave 3s linear infinite;
+        }
+        @keyframes wave {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+        .content {
+            padding: 40px 45px 45px 45px;
+            position: relative;
+            z-index: 1;
+        }
+        .logo-section {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+.logo-container {
+    text-align: center;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.logo-wrapper {
+    display: inline-block;
+    background: linear-gradient(145deg, #fff5e8, #ffe8d4);
+    padding: 20px 40px;
+    border-radius: 80px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.9);
+    border: 1px solid rgba(255, 221, 154, 0.8);
+    transition: all 0.3s ease;
+}
+
+/* Picture Logo Style */
+.logo-image {
+    max-width: 280px;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));
+}
+
+.logo-wrapper-circle {
+    display: inline-block;
+    background: linear-gradient(145deg, #fff5e8, #ffe8d4);
+    padding: 15px;
+    border-radius: 50%;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    border: 2px solid #ffdead;
+}
+
+.logo-image-circle {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+/* Decorative elements around logo */
+.logo-container::before,
+.logo-container::after {
+    content: "🌊";
+    font-size: 28px;
+    opacity: 0.5;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.logo-container::before {
+    left: 10px;
+}
+
+.logo-container::after {
+    right: 10px;
+    content: "🏖️";
+}
+
+/* Beach wave underline */
+.logo-decoration {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 20px;
+    letter-spacing: 6px;
+    color: #f4a261;
+}
+        .menu-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: #b85c1a;
+            margin: 20px 0 20px;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+        }
+        .menu-title:before, .menu-title:after {
+            content: "✦";
+            font-size: 24px;
+            color: #f4a261;
+            margin: 0 15px;
+            opacity: 0.7;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px 35px;
+            margin-bottom: 30px;
+        }
+        .menu-category {
+            background: rgba(255,245,225,0.7);
+            border-radius: 28px;
+            padding: 18px 22px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #ffe3bf;
+        }
+        .category-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #cb7b3c;
+            border-left: 5px solid #f4bc6e;
+            padding-left: 14px;
+            margin-bottom: 18px;
+            font-family: 'Playfair Display', serif;
+        }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 10px 0;
+            border-bottom: 1px dashed #f0ddc0;
+            font-size: 16px;
+        }
+        .item-name {
+            font-weight: 500;
+            color: #3a2c1f;
+        }
+        .item-price {
+            font-weight: 700;
+            color: #b45f2b;
+            background: #fff1e0;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 14px;
+        }
+        .drinks-row {
+            background: #fff6ea;
+            border-radius: 28px;
+            padding: 20px 25px;
+            margin: 20px 0;
+            border: 1px solid #ffe0b5;
+        }
+        .drinks-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e6b5e;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .drinks-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+        .drink-item {
+            background: white;
+            padding: 6px 18px;
+            border-radius: 50px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            font-weight: 500;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #f3e1c2;
+            color: #6b4e2e;
+            font-size: 13px;
+        }
+        .beach-icon {
+            font-size: 28px;
+            letter-spacing: 8px;
+            margin: 15px 0 5px;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .poster { box-shadow: none; border-radius: 0; max-width: 100%; }
+            .wave-border { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="wave-border"></div>
+        <div class="content">
+            <div class="logo-section">
+                <div class="logo-container">
+    <div class="logo-wrapper-circle">
+        <img src="zote.png" alt="Zote Beach Restaurant" class="logo-image-circle">
+    </div>
+    <div class="logo-decoration">⛱️ 🐚 ⛱️</div>
+</div>
+            </div>
+            <div class="menu-title">FOOD & SOFT DRINKS</div>
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <div class="category-title">🍟 CHIPS & SNACKS</div>
+                    <div class="menu-item"><span class="item-name">Chipsi plain</span><span class="item-price">Ksh 150</span></div>
+                    <div class="menu-item"><span class="item-name">Chipsi zege</span><span class="item-price">Ksh 200</span></div>
+                    <div class="menu-item"><span class="item-name">Chipsi zege + sausage</span><span class="item-price">Ksh 250</span></div>
+                    <div class="menu-item"><span class="item-name">Chipsi kuku</span><span class="item-price">Ksh 250</span></div>
+                    <div class="menu-item"><span class="item-name">Chipsi samaki</span><span class="item-price">Ksh 250</span></div>
+                </div>
+                <div class="menu-category">
+                    <div class="category-title">🍛 RICE & PILAU</div>
+                    <div class="menu-item"><span class="item-name">Pilau plain</span><span class="item-price">Ksh 150</span></div>
+                    <div class="menu-item"><span class="item-name">Pilau beef</span><span class="item-price">Ksh 200</span></div>
+                    <div class="menu-item"><span class="item-name">Pilau chicken</span><span class="item-price">Ksh 250</span></div>
+                </div>
+                <div class="menu-category">
+                    <div class="category-title">🌽 UGALI & MAKAMU</div>
+                    <div class="menu-item"><span class="item-name">Sima samaki</span><span class="item-price">Ksh 150</span></div>
+                    <div class="menu-item"><span class="item-name">Sima sukuma</span><span class="item-price">Ksh 100</span></div>
+                    <div class="menu-item"><span class="item-name">Sima cabbage</span><span class="item-price">Ksh 100</span></div>
+                    <div class="menu-item"><span class="item-name">Chapati</span><span class="item-price">Ksh 40</span></div>
+                </div>
+                <div class="menu-category">
+                    <div class="category-title">☕ TEA & REFRESH</div>
+                    <div class="menu-item"><span class="item-name">Chai rangi</span><span class="item-price">Ksh 30</span></div>
+                    <div class="menu-item"><span class="item-name">Chai maziwa</span><span class="item-price">Ksh 50</span></div>
+                    <div class="menu-item"><span class="item-name">Club soda</span><span class="item-price">Ksh 60</span></div>
+                    <div class="menu-item"><span class="item-name">Apple punch</span><span class="item-price">Ksh 80</span></div>
+                    <div class="menu-item"><span class="item-name">Malt / Predator / Energy</span><span class="item-price">Ksh 90/90/80</span></div>
+                </div>
+            </div>
+            <div class="drinks-row">
+                <div class="drinks-title">💧 WATER & SODAS 💧</div>
+                <div class="drinks-flex">
+                    <span class="drink-item">Water 1.5L - Ksh 80</span>
+                    <span class="drink-item">Water 500ml - Ksh 40</span>
+                    <span class="drink-item">Soda 1.5L - Ksh 150</span>
+                    <span class="drink-item">Soda 500ml - Ksh 85</span>
+                    <span class="drink-item">Biscuits - Ksh 10</span>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="beach-icon">🏝️ 🍹 🐠</div>
+                <p>📍 Beachfront, Zote Bay • ☎️ 0707776468 • 🌊 Open daily</p>
+                <p style="margin-top: 8px; font-size: 11px;">All prices in Kenyan Shillings (Ksh) | Service with a seaside smile</p>
+            </div>
+        </div>
+        <div class="wave-border"></div>
+    </div>
+</body>
+</html>

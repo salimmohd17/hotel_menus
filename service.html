@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zote Beach - Services Offered</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1f4e43;
+            padding: 40px;
+            font-family: 'Segoe UI', 'Quicksand', system-ui, sans-serif;
+        }
+        .poster {
+            max-width: 1000px;
+            width: 100%;
+            background: linear-gradient(145deg, #fef7e6 0%, #fceedb 100%);
+            border-radius: 36px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+        .poster:before {
+            content: "🌅";
+            font-size: 200px;
+            position: absolute;
+            bottom: -20px;
+            right: -30px;
+            opacity: 0.07;
+            pointer-events: none;
+        }
+        .poster:after {
+            content: "⛱️";
+            font-size: 150px;
+            position: absolute;
+            top: 10px;
+            left: -40px;
+            opacity: 0.07;
+            transform: rotate(-10deg);
+        }
+        .shell-border {
+            height: 10px;
+            background: repeating-linear-gradient(45deg, #e9b35f, #f7ca7c, #e9b35f, #d99444);
+            background-size: 200% 100%;
+        }
+        .content {
+            padding: 40px 45px 45px 45px;
+            position: relative;
+            z-index: 2;
+        }
+        .logo-section {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+.logo-container {
+    text-align: center;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.logo-wrapper {
+    display: inline-block;
+    background: linear-gradient(145deg, #fff5e8, #ffe8d4);
+    padding: 20px 40px;
+    border-radius: 80px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.9);
+    border: 1px solid rgba(255, 221, 154, 0.8);
+    transition: all 0.3s ease;
+}
+
+/* Picture Logo Style */
+.logo-image {
+    max-width: 280px;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));
+}
+
+.logo-wrapper-circle {
+    display: inline-block;
+    background: linear-gradient(145deg, #fff5e8, #ffe8d4);
+    padding: 15px;
+    border-radius: 50%;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    border: 2px solid #ffdead;
+}
+
+.logo-image-circle {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+/* Decorative elements around logo */
+.logo-container::before,
+.logo-container::after {
+    content: "🌊";
+    font-size: 28px;
+    opacity: 0.5;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.logo-container::before {
+    left: 10px;
+}
+
+.logo-container::after {
+    right: 10px;
+    content: "🏖️";
+}
+
+/* Beach wave underline */
+.logo-decoration {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 20px;
+    letter-spacing: 6px;
+    color: #f4a261;
+}
+        .services-title {
+            text-align: center;
+            font-size: 34px;
+            font-weight: 700;
+            margin: 20px 0 25px;
+            color: #bc6f2c;
+            font-family: 'Playfair Display', serif;
+        }
+        .service-card {
+            background: rgba(255, 248, 235, 0.85);
+            border-radius: 32px;
+            padding: 18px 28px;
+            margin-bottom: 22px;
+            border: 1px solid #ffdead;
+            transition: 0.2s;
+        }
+        .service-cat {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #2f6b5d;
+            border-left: 6px solid #f4bc6e;
+            padding-left: 18px;
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 14px 30px;
+        }
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 8px 0;
+            border-bottom: 1px dotted #efdbba;
+            font-size: 17px;
+        }
+        .service-name {
+            font-weight: 500;
+            color: #4a3723;
+        }
+        .service-price {
+            font-weight: 700;
+            background: #f8e7d2;
+            padding: 3px 14px;
+            border-radius: 60px;
+            color: #aa5e26;
+        }
+        .tour-badge {
+            background: linear-gradient(95deg, #fae5c1, #ffefd3);
+            text-align: center;
+            padding: 16px;
+            border-radius: 44px;
+            margin-top: 18px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #a75d1c;
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 13px;
+            background: #e8dccb;
+            padding: 14px;
+            border-radius: 60px;
+            color: #3b2a1c;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .poster { border-radius: 0; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="shell-border"></div>
+        <div class="content">
+            <div class="logo-section">
+               <div class="logo-section">
+                <div class="logo-container">
+    <div class="logo-wrapper-circle">
+        <img src="zote.png" alt="Zote Beach Restaurant" class="logo-image-circle">
+    </div>
+    <div class="logo-decoration">⛱️ 🐚 ⛱️</div>
+</div>
+            </div>
+            <div class="services-title">✦ SERVICES & EXPERIENCES ✦</div>
+
+            <div class="service-card">
+                <div class="service-cat"><span>🎉</span> CELEBRATIONS & PARTIES</div>
+                <div class="service-grid">
+                    <div class="service-item"><span class="service-name">Bash with decor</span><span class="service-price">Ksh 2,500</span></div>
+                    <div class="service-item"><span class="service-name">Bash</span><span class="service-price">Ksh 1,500</span></div>
+                    <div class="service-item"><span class="service-name">Wedding reception</span><span class="service-price">Ksh 40,000</span></div>
+                    <div class="service-item"><span class="service-name">Party</span><span class="service-price">Ksh 2,000</span></div>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-cat"><span>🏊‍♀️</span> BEACH ACTIVITIES & SWIM GEAR</div>
+                <div class="service-grid">
+                    <div class="service-item"><span class="service-name">Floaters</span><span class="service-price">Ksh 100</span></div>
+                    <div class="service-item"><span class="service-name">Swimming costumes (adult)</span><span class="service-price">Ksh 100</span></div>
+                    <div class="service-item"><span class="service-name">Swimming costumes (child)</span><span class="service-price">Ksh 50</span></div>
+                    <div class="service-item"><span class="service-name">Face painting</span><span class="service-price">Ksh 30</span></div>
+                    <div class="service-item"><span class="service-name">Balloons</span><span class="service-price">Ksh 30</span></div>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-cat"><span>🪑</span> FURNITURE RENTAL</div>
+                <div class="service-grid">
+                    <div class="service-item"><span class="service-name">Chairs with table (each)</span><span class="service-price">Ksh 50</span></div>
+                    <div class="service-item"><span class="service-name">Chairs without table (each)</span><span class="service-price">Ksh 30</span></div>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-cat"><span>⛵</span> SPECIAL MOMENTS</div>
+                <div class="tour-badge">
+                    🌟 TOUR — TBA (contact us for bespoke ocean tours & excursions) 🌟
+                </div>
+                <div style="margin-top: 16px; text-align: center; font-style: italic; color: #7a5a3a;">
+                    ✨ Customize your event | Ask for exclusive beach packages ✨
+                </div>
+            </div>
+
+            <div class="footer-note">
+                📞 Bookings: 0707776468<br>
+                🏝️ Let's create unforgettable memories at Zote Beach — Where the ocean meets celebration!
+            </div>
+        </div>
+        <div class="shell-border"></div>
+    </div>
+</body>
+</html>
